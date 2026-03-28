@@ -1,0 +1,183 @@
+Test Case ID,Module,Test Scenario,Test Steps,Test Data,Expected Result,Actual Result,Status,Priority,Severity
+TC_001,User Registration,Verify user can register with valid details,"1. Navigate to register page
+2. Enter valid username
+3. Enter valid email
+4. Enter valid password
+5. Confirm password
+6. Click Register button","Username: testuser
+Email: test@example.com
+Password: test123",User should be registered successfully and redirected to login page,,Pass,High,Critical
+TC_002,User Registration,Verify registration fails with existing username,"1. Navigate to register page
+2. Enter existing username
+3. Enter valid email
+4. Enter valid password
+5. Click Register button","Username: john_doe
+Email: newemail@example.com
+Password: test123",Error message 'Username already exists' should be displayed,,Pass,High,Critical
+TC_003,User Registration,Verify registration fails with existing email,"1. Navigate to register page
+2. Enter new username
+3. Enter existing email
+4. Enter valid password
+5. Click Register button","Username: newuser
+Email: john@example.com
+Password: test123",Error message 'Email already exists' should be displayed,,Pass,High,Critical
+TC_004,User Registration,Verify registration fails with password mismatch,"1. Navigate to register page
+2. Enter valid username
+3. Enter valid email
+4. Enter password
+5. Enter different confirm password
+6. Click Register button","Username: testuser
+Email: test@example.com
+Password: test123
+Confirm: test456",Error message 'Passwords do not match' should be displayed,,Pass,Medium,Major
+TC_005,User Registration,Verify registration with empty fields,"1. Navigate to register page
+2. Leave all fields empty
+3. Click Register button",All fields empty,HTML5 validation should prevent form submission,,Pass,Medium,Major
+TC_006,User Login,Verify login with valid credentials,"1. Navigate to login page
+2. Enter valid username
+3. Enter valid password
+4. Click Login button","Username: john_doe
+Password: user123",User should be logged in and redirected to home page,,Pass,High,Critical
+TC_007,User Login,Verify login fails with invalid username,"1. Navigate to login page
+2. Enter invalid username
+3. Enter any password
+4. Click Login button","Username: invaliduser
+Password: test123",Error message 'Invalid username or password' should be displayed,,Pass,High,Critical
+TC_008,User Login,Verify login fails with invalid password,"1. Navigate to login page
+2. Enter valid username
+3. Enter invalid password
+4. Click Login button","Username: john_doe
+Password: wrongpass",Error message 'Invalid username or password' should be displayed,,Pass,High,Critical
+TC_009,User Login,Verify admin login redirects to admin panel,"1. Navigate to login page
+2. Enter admin username
+3. Enter admin password
+4. Click Login button","Username: admin
+Password: admin123",Admin should be logged in and redirected to admin panel,,Pass,High,Critical
+TC_010,User Login,Verify login with empty fields,"1. Navigate to login page
+2. Leave fields empty
+3. Click Login button",All fields empty,HTML5 validation should prevent form submission,,Pass,Medium,Major
+TC_011,Product Browsing,Verify all products are displayed on home page,"1. Navigate to home page
+2. Observe product grid",N/A,All available products should be displayed in grid layout,,Pass,High,Major
+TC_012,Product Browsing,Verify product details are displayed,"1. Navigate to home page
+2. Check product card",N/A,"Product name, description, price, stock, category should be visible",,Pass,Medium,Major
+TC_013,Product Search,Verify search with valid keyword,"1. Navigate to home page
+2. Enter 'Laptop' in search box
+3. Click Search button",Keyword: Laptop,Products matching 'Laptop' should be displayed,,Pass,High,Major
+TC_014,Product Search,Verify search with no results,"1. Navigate to home page
+2. Enter 'xyz123' in search box
+3. Click Search button",Keyword: xyz123,'No products found' message should be displayed,,Pass,Medium,Minor
+TC_015,Product Filter,Verify filter by Electronics category,"1. Navigate to home page
+2. Click 'Electronics' button",Category: Electronics,Only Electronics products should be displayed,,Pass,High,Major
+TC_016,Product Filter,Verify filter by Clothing category,"1. Navigate to home page
+2. Click 'Clothing' button",Category: Clothing,Only Clothing products should be displayed,,Pass,High,Major
+TC_017,Product Filter,Verify Show All button resets filter,"1. Navigate to home page
+2. Click any category filter
+3. Click 'Show All' button",N/A,All products should be displayed again,,Pass,Medium,Minor
+TC_018,Shopping Cart,Verify add to cart without login,"1. Logout if logged in
+2. Navigate to home page
+3. Click 'Add to Cart' on any product",N/A,Error message 'Please login to add items to cart' should be displayed,,Pass,High,Critical
+TC_019,Shopping Cart,Verify add to cart with login,"1. Login as user
+2. Navigate to home page
+3. Click 'Add to Cart' on any product",User: john_doe,Success message and cart count should increase,,Pass,High,Critical
+TC_020,Shopping Cart,Verify cart count updates,"1. Login as user
+2. Add product to cart
+3. Check cart count in navigation",User: john_doe,Cart count badge should show correct number of items,,Pass,Medium,Major
+TC_021,Shopping Cart,Verify view cart page,"1. Login as user
+2. Add products to cart
+3. Click 'Cart' link",User: john_doe,Cart page should display all added items with details,,Pass,High,Major
+TC_022,Shopping Cart,Verify cart total calculation,"1. Login as user
+2. Add multiple products to cart
+3. Go to cart page
+4. Check total amount",Multiple products,Total should be sum of (price × quantity) for all items,,Pass,High,Critical
+TC_023,Shopping Cart,Verify remove item from cart,"1. Login as user
+2. Add product to cart
+3. Go to cart page
+4. Click 'Remove' button
+5. Confirm removal",User: john_doe,Item should be removed from cart,,Pass,High,Major
+TC_024,Shopping Cart,Verify clear cart,"1. Login as user
+2. Add products to cart
+3. Go to cart page
+4. Click 'Clear Cart' button
+5. Confirm",User: john_doe,All items should be removed from cart,,Pass,Medium,Major
+TC_025,Shopping Cart,Verify empty cart message,"1. Login as user
+2. Go to cart page with no items",User: john_doe,'Your cart is empty' message should be displayed,,Pass,Low,Minor
+TC_026,Order Placement,Verify place order with items in cart,"1. Login as user
+2. Add products to cart
+3. Go to cart page
+4. Click 'Place Order' button
+5. Confirm",User: john_doe,Order should be created and user redirected to orders page,,Pass,High,Critical
+TC_027,Order Placement,Verify place order with empty cart,"1. Login as user
+2. Clear cart if not empty
+3. Go to cart page
+4. Try to place order",User: john_doe,Place Order button should not be visible or error shown,,Pass,High,Critical
+TC_028,Order Placement,Verify stock reduction after order,"1. Note product stock
+2. Add product to cart
+3. Place order
+4. Check product stock again",Product with known stock,Stock should be reduced by ordered quantity,,Pass,High,Critical
+TC_029,Order Placement,Verify cart cleared after order,"1. Login as user
+2. Add products to cart
+3. Place order successfully",User: john_doe,Cart should be empty after order placement,,Pass,High,Major
+TC_030,Order History,Verify view order history,"1. Login as user
+2. Click 'My Orders' link",User: john_doe,All user's orders should be displayed with details,,Pass,High,Major
+TC_031,Order History,Verify order details displayed,"1. Login as user
+2. Go to orders page
+3. Check order information",User: john_doe,"Order ID, date, status, items, total should be visible",,Pass,Medium,Major
+TC_032,Order History,Verify order status color coding,"1. Login as user
+2. Go to orders page
+3. Check status badges",User: john_doe,Different statuses should have different colors,,Pass,Low,Minor
+TC_033,Order History,Verify empty orders message,"1. Login as new user with no orders
+2. Go to orders page",New user,'No orders yet' message should be displayed,,Pass,Low,Minor
+TC_034,Admin Panel,Verify admin access with admin credentials,"1. Login with admin credentials
+2. Check redirect",Admin: admin/admin123,Should be redirected to admin panel,,Pass,High,Critical
+TC_035,Admin Panel,Verify non-admin cannot access admin panel,"1. Login as regular user
+2. Try to access admin.html directly",User: john_doe,Access should be denied with error message,,Pass,High,Critical
+TC_036,Admin - Products,Verify add new product,"1. Login as admin
+2. Go to admin panel
+3. Fill product form
+4. Click 'Add Product' button","Name: Test Product
+Price: 99.99
+Stock: 10
+Category: Electronics",Product should be added and displayed in products table,,Pass,High,Critical
+TC_037,Admin - Products,Verify add product with empty fields,"1. Login as admin
+2. Go to admin panel
+3. Leave fields empty
+4. Click 'Add Product' button",All fields empty,HTML5 validation should prevent form submission,,Pass,Medium,Major
+TC_038,Admin - Products,Verify view all products,"1. Login as admin
+2. Go to admin panel
+3. Check products table",Admin: admin,All products should be displayed in table format,,Pass,High,Major
+TC_039,Admin - Products,Verify delete product,"1. Login as admin
+2. Go to admin panel
+3. Click 'Delete' on any product
+4. Confirm deletion",Admin: admin,Product should be removed from table,,Pass,High,Critical
+TC_040,Admin - Orders,Verify view all customer orders,"1. Login as admin
+2. Go to admin panel
+3. Click 'View All Orders' tab",Admin: admin,All customer orders should be displayed,,Pass,High,Major
+TC_041,Admin - Orders,Verify order details in admin view,"1. Login as admin
+2. Go to orders tab
+3. Check order information",Admin: admin,"Customer name, order date, items, total, status should be visible",,Pass,Medium,Major
+TC_042,Admin - Orders,Verify update order status,"1. Login as admin
+2. Go to orders tab
+3. Select new status from dropdown
+4. Check update",Admin: admin,Order status should be updated successfully,,Pass,High,Critical
+TC_043,Admin - Orders,Verify status change from Pending to Confirmed,"1. Login as admin
+2. Find pending order
+3. Change status to Confirmed",Admin: admin,Status should change to Confirmed,,Pass,High,Major
+TC_044,Admin - Orders,Verify status change to Delivered,"1. Login as admin
+2. Find order
+3. Change status to Delivered",Admin: admin,Status should change to Delivered,,Pass,High,Major
+TC_045,Logout,Verify logout functionality,"1. Login as any user
+2. Click 'Logout' link",Any user,User should be logged out and redirected to login page,,Pass,High,Major
+TC_046,Logout,Verify session cleared after logout,"1. Login as user
+2. Logout
+3. Try to access cart or orders page",Any user,Should be redirected to login page,,Pass,High,Critical
+TC_047,Navigation,Verify all navigation links work,"1. Login as user
+2. Click each navigation link",User: john_doe,All links should navigate to correct pages,,Pass,Medium,Major
+TC_048,Responsive Design,Verify mobile view on small screen,"1. Resize browser to mobile size
+2. Check layout",Screen width: 375px,Layout should adapt to mobile view,,Pass,Low,Minor
+TC_049,API Integration,Verify products API returns data,"1. Open browser console
+2. Navigate to home page
+3. Check network tab",N/A,GET /api/products should return 200 status,,Pass,High,Critical
+TC_050,API Integration,Verify login API authentication,"1. Open browser console
+2. Login with credentials
+3. Check network tab","Username: john_doe
+Password: user123",POST /api/users/login should return 200 status,,Pass,High,Critical
